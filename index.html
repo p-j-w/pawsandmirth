@@ -425,7 +425,7 @@
                 <div><dt>Size</dt><dd>8.5 × 8.5 in</dd></div>
                 <div><dt>Print</dt><dd>Premium colour</dd></div>
               </dl>
-              <p class="price-line"><strong>$16.99</strong></p>
+              <p class="price-line"><strong>£12.99</strong></p>
               <a class="btn btn-lamp" href="https://www.amazon.co.uk/dp/B0HTMK8GGB" target="_blank" rel="noopener">Buy on Amazon UK</a>
             </div>
           </div>
@@ -644,5 +644,19 @@
         });
       })();
     </script>
-  </body>
+  <script>
+(function(){
+  var tz = '', lang = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
+  try { lang = (navigator.language || navigator.userLanguage || ''); } catch(e) {}
+  var usZones = ['America/New_York','America/Detroit','America/Chicago','America/Denver','America/Phoenix','America/Boise','America/Los_Angeles','America/Anchorage','America/Juneau','America/Nome','America/Adak','America/Yakutat','America/Sitka','America/Metlakatla','America/Indiana/Indianapolis','America/Kentucky/Louisville','America/Menominee','America/North_Dakota/Beulah','America/North_Dakota/Center','America/North_Dakota/New_Salem','Pacific/Honolulu','America/Puerto_Rico'];
+  var isUS = usZones.indexOf(tz) !== -1 || lang === 'en-US';
+  if(!isUS) return;
+  var prices = document.querySelectorAll('.price-line strong');
+  for(var i=0;i<prices.length;i++){ if(prices[i].textContent.indexOf('£12.99') !== -1){ prices[i].textContent = '$16.99'; } }
+  var links = document.querySelectorAll('a[href*="amazon.co.uk"]');
+  for(var j=0;j<links.length;j++){ links[j].href = links[j].href.replace('amazon.co.uk','amazon.com'); links[j].textContent = links[j].textContent.replace('Amazon UK','Amazon US'); }
+})();
+</script>
+</body>
 </html>
